@@ -1,0 +1,9 @@
+#!/bin/sh
+# Inicia o MCP do dotcontext com o node absoluto e guarda o stderr num log da área de trabalho,
+# para diagnosticar falhas de início (o Codex só mostra "failed").
+dir="${HOME:-/tmp}/workspace"; [ -d "$dir" ] || dir=/tmp
+mkdir -p "$dir/.radnet-logs" 2>/dev/null || dir=/tmp
+log="$dir/.radnet-logs/dotcontext.log"
+echo "$(date -u +%FT%TZ) inicio cwd=$(pwd) node=$(command -v node || echo /usr/local/bin/node)" >> "$log" 2>/dev/null || true
+node_bin="$(command -v node 2>/dev/null || echo /usr/local/bin/node)"
+exec "$node_bin" /opt/radnet/dotcontext/node_modules/@dotcontext/mcp/dist/mcp/bin.js "$@" 2>>"$log"

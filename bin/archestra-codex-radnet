@@ -6,7 +6,8 @@ set -euo pipefail
 export PATH="/opt/radnet/bin:${PATH}"
 if [[ "${1:-}" == "--verificar" ]]; then
   command -v archestra-codex >/dev/null
-  command -v dotcontext-mcp >/dev/null
+  [ -x /opt/radnet/bin/dotcontext-mcp ]
+  printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"teste","version":"1"}}}' | timeout 30 /opt/radnet/bin/dotcontext-mcp | grep '"serverInfo"' >/dev/null
   [[ "$(command -v codex)" == /opt/radnet/bin/codex ]]
   echo "imagem ok"
   exit 0

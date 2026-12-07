@@ -4,7 +4,7 @@
 set -euo pipefail
 config="${CODEX_HOME:-$HOME/.codex}/config.toml"
 if [[ -f "${config}" ]] && ! grep -q '^\[mcp_servers\.dotcontext\]' "${config}"; then
-  dotcontext_bin="$(command -v dotcontext-mcp)"
+  dotcontext_bin="/opt/radnet/bin/dotcontext-mcp"
   cat >> "${config}" <<TOML
 
 # Adicionado pela imagem agente-codex-radnet: contexto, planos e sensores do dotcontext.

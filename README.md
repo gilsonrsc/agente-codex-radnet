@@ -16,6 +16,7 @@ quando o Archestra gera a configuração e chama o `codex`, o atalho acrescenta
 |---|---|
 | `Dockerfile` | Imagem oficial do Archestra (versão fixada por digest) + `@dotcontext/mcp@1.1.1` |
 | `bin/archestra-codex-radnet` | Comando do agente: põe o atalho no PATH e chama o `archestra-codex` |
+| `bin/dotcontext-mcp` | Inicia o MCP do dotcontext e grava erros em `~/workspace/.radnet-logs/dotcontext.log` |
 | `bin/codex` | Atalho que acrescenta o dotcontext à configuração e chama o codex original |
 | `.github/workflows/imagem.yml` | Constrói, testa o atalho e publica em `ghcr.io/gilsonrsc/agente-codex-radnet` |
 
