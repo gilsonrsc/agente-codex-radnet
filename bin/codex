@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Atalho para o `codex`: acrescenta o MCP do dotcontext à configuração que o Archestra
+# acabou de gerar (uma vez só) e chama o codex de verdade.
+set -euo pipefail
+config="${CODEX_HOME:-$HOME/.codex}/config.toml"
+if [[ -f "${config}" ]] && ! grep -q '^\[mcp_servers\.dotcontext\]' "${config}"; then
+  dotcontext_bin="$(command -v dotcontext-mcp)"
+  cat >> "${config}" <<TOML
+
+# Adicionado pela imagem agente-codex-radnet: contexto, planos e sensores do dotcontext.
+[mcp_servers.dotcontext]
+command = "${dotcontext_bin}"
+args = []
+startup_timeout_sec = 60
+TOML
+fi
+# Chama o próximo `codex` do PATH, pulando este atalho.
+self_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+real=""
+IFS=: read -ra dirs <<< "${PATH}"
+for d in "${dirs[@]}"; do
+  [[ "${d}" == "${self_dir}" ]] && continue
+  if [[ -x "${d}/codex" ]]; then real="${d}/codex"; break; fi
+done
+[[ -n "${real}" ]] || { echo "radnet: codex original não encontrado" >&2; exit 127; }
+exec "${real}" "$@"

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Comando do agente no Archestra. Põe o atalho de /opt/radnet/bin na frente do PATH e
+# segue o início normal do Archestra (archestra-codex). Quando o archestra-codex grava a
+# configuração do Codex e chama o `codex`, o atalho acrescenta o servidor MCP do dotcontext.
+set -euo pipefail
+export PATH="/opt/radnet/bin:${PATH}"
+if [[ "${1:-}" == "--verificar" ]]; then
+  command -v archestra-codex >/dev/null
+  command -v dotcontext-mcp >/dev/null
+  [[ "$(command -v codex)" == /opt/radnet/bin/codex ]]
+  echo "imagem ok"
+  exit 0
+fi
+exec archestra-codex "$@"

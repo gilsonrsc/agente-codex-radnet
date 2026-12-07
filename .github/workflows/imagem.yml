@@ -1,0 +1,36 @@
+name: Imagem
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  imagem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Login no GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build
+        run: docker build -t ghcr.io/${{ github.repository }}:${{ github.sha }} -t ghcr.io/${{ github.repository }}:latest .
+      - name: Teste do atalho
+        run: |
+          docker run --rm --entrypoint bash ghcr.io/${{ github.repository }}:latest -c '
+            set -e
+            export CODEX_HOME=$(mktemp -d)
+            printf "model = \"x\"\n" > $CODEX_HOME/config.toml
+            PATH=/opt/radnet/bin:$PATH codex --version
+            grep -q "^\[mcp_servers.dotcontext\]" $CODEX_HOME/config.toml
+            PATH=/opt/radnet/bin:$PATH codex --version
+            test $(grep -c "^\[mcp_servers.dotcontext\]" $CODEX_HOME/config.toml) -eq 1
+            echo atalho ok'
+      - name: Push
+        run: |
+          docker push ghcr.io/${{ github.repository }}:${{ github.sha }}
+          docker push ghcr.io/${{ github.repository }}:latest
+          docker inspect --format '{{index .RepoDigests 0}}' ghcr.io/${{ github.repository }}:latest
