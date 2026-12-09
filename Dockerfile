@@ -1,7 +1,7 @@
 # Imagem do Codex para o Archestra da RADNET: a imagem oficial + o MCP do dotcontext.
-# Base fixada pelo digest da versão do Archestra em uso (1.4.46). Ao atualizar o Archestra,
+# Base fixada pelo digest da versão do Archestra em uso (1.5.0). Ao atualizar o Archestra,
 # troque a tag e o digest aqui (o mesmo que aparece em Agents → Runtime → Image).
-FROM ghcr.io/archestra-ai/agent-codex:1.4.46@sha256:3459d39d5dbb6a1653a759c90e9c734daf3a21c90dce3f644e61fd5b1f1eafd4
+FROM ghcr.io/archestra-ai/agent-codex:1.5.0
 
 USER root
 # dotcontext instalado na imagem: sobe rápido e sem baixar nada a cada execução.
